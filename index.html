@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Path · Economics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6b6b70;
+    --line: #e2ddd3;
+    --accent: #8a2b2b;
+    --accent-soft: #f4e7e4;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 28px rgba(0,0,0,.06);
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+
+    /* category colours */
+    --edu: #2f5d8a;    --edu-soft: #e4edf6;
+    --res: #8a2b2b;    --res-soft: #f4e7e4;
+    --pol: #2e6b4f;    --pol-soft: #e2f0e8;
+    --car: #5f5f66;    --car-soft: #ececee;
+    --awd: #9a6a12;    --awd-soft: #f6ecd8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141416; --surface: #1d1d20; --text: #ececee; --muted: #9b9ba3;
+      --line: #303036; --accent: #e3907f; --accent-soft: #3a2623; --shadow: none;
+      --edu: #8fb6e0; --edu-soft: #1f2a36;
+      --res: #e3907f; --res-soft: #3a2623;
+      --pol: #82c7a3; --pol-soft: #1d2e25;
+      --car: #b4b4bb; --car-soft: #2a2a2f;
+      --awd: #e0b664; --awd-soft: #352b19;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141416; --surface: #1d1d20; --text: #ececee; --muted: #9b9ba3;
+    --line: #303036; --accent: #e3907f; --accent-soft: #3a2623; --shadow: none;
+    --edu: #8fb6e0; --edu-soft: #1f2a36;
+    --res: #e3907f; --res-soft: #3a2623;
+    --pol: #82c7a3; --pol-soft: #1d2e25;
+    --car: #b4b4bb; --car-soft: #2a2a2f;
+    --awd: #e0b664; --awd-soft: #352b19;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1000px; margin: 0 auto; padding: 14px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { max-width: 760px; margin: 0 auto; padding: 96px 16px 64px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 12px 0 20px; }
+  .hero p { font-size: 18px; color: var(--muted); margin: 0 0 12px; max-width: 640px; }
+  .hero p strong { color: var(--text); font-weight: 500; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .pill {
+    font-size: 14px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--text); background: var(--surface);
+  }
+  .pill:hover { border-color: var(--accent); text-decoration: none; }
+  .pill.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .scroll-hint { margin-top: 56px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .scroll-hint span { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(4px); } }
+
+  /* ---------- Section heading + filters ---------- */
+  .section-head { max-width: 760px; margin: 0 auto; padding: 0 16px 28px; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; margin: 0 0 6px; }
+  .section-head p { color: var(--muted); margin: 0; }
+
+  .filters {
+    position: sticky; top: 57px; z-index: 8;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .filters-inner {
+    max-width: 1000px; margin: 0 auto; padding: 12px 16px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  .chip {
+    font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .chip .sw { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); }
+  .chip .n { font-size: 12px; opacity: .75; }
+  .chip:hover { color: var(--text); }
+  .chip[aria-pressed="true"] { color: var(--c, var(--text)); border-color: var(--c, var(--text)); background: var(--cs, var(--surface)); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---------- Timeline ---------- */
+  .timeline {
+    position: relative; max-width: 1000px; margin: 0 auto;
+    padding: 48px 16px 120px; list-style: none;
+  }
+  .track, .fill {
+    position: absolute; top: 48px; left: 50%; width: 2px; transform: translateX(-50%);
+    border-radius: 2px;
+  }
+  .track { bottom: 120px; background: var(--line); }
+  .fill { height: 0; background: var(--accent); }
+
+  .item { position: relative; width: 50%; padding: 0 44px 56px 0; }
+  .item.right { margin-left: 50%; padding: 0 0 56px 44px; }
+  .item[hidden] { display: none; }
+
+  /* category variables */
+  .item[data-cat="education"] { --c: var(--edu); --cs: var(--edu-soft); }
+  .item[data-cat="research"]  { --c: var(--res); --cs: var(--res-soft); }
+  .item[data-cat="policy"]    { --c: var(--pol); --cs: var(--pol-soft); }
+  .item[data-cat="career"]    { --c: var(--car); --cs: var(--car-soft); }
+  .item[data-cat="award"]     { --c: var(--awd); --cs: var(--awd-soft); }
+  .chip[data-f="education"] { --c: var(--edu); --cs: var(--edu-soft); }
+  .chip[data-f="research"]  { --c: var(--res); --cs: var(--res-soft); }
+  .chip[data-f="policy"]    { --c: var(--pol); --cs: var(--pol-soft); }
+  .chip[data-f="career"]    { --c: var(--car); --cs: var(--car-soft); }
+  .chip[data-f="award"]     { --c: var(--awd); --cs: var(--awd-soft); }
+
+  .dot {
+    position: absolute; top: 22px; right: -8px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--c);
+    transition: background .35s, transform .35s;
+  }
+  .item.right .dot { right: auto; left: -8px; }
+  .item.passed .dot { background: var(--c); transform: scale(1.15); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    border-top: 3px solid var(--c);
+    padding: 18px 22px 20px; box-shadow: var(--shadow);
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .item.in .card { opacity: 1; transform: none; }
+  .item.future .card { border-style: dashed; border-top-style: solid; background: color-mix(in srgb, var(--surface) 60%, var(--bg)); }
+
+  .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .year { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--c); margin-right: 2px; }
+  .tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 6px; background: var(--cs); color: var(--c);
+  }
+  .status {
+    font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted);
+  }
+  .card h3 { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.35; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .card li { margin: 2px 0; }
+  .card .coauth { font-size: 14px; margin-top: 6px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+
+  /* Floating year chip */
+  .year-chip {
+    position: fixed; right: 20px; bottom: 20px; z-index: 5;
+    font-family: var(--serif); font-weight: 600; font-size: 22px;
+    padding: 8px 16px; border-radius: 12px;
+    background: var(--surface); color: var(--accent); border: 1px solid var(--line); box-shadow: var(--shadow);
+    opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s; pointer-events: none;
+  }
+  .year-chip.show { opacity: 1; transform: none; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); }
+  .foot { max-width: 760px; margin: 0 auto; padding: 56px 16px 72px; }
+  .foot p { color: var(--muted); margin: 6px 0 0; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 720px) {
+    .nav-links { gap: 14px; }
+    .hero { padding: 64px 16px 44px; }
+    .filters-inner { justify-content: flex-start; }
+    .track, .fill { left: 24px; }
+    .item, .item.right { width: 100%; margin-left: 0; padding: 0 0 40px 44px; }
+    .dot, .item.right .dot { left: 1px; right: auto; }
+    .year-chip { right: 16px; bottom: 16px; font-size: 18px; }
+  }
+
+
+  /* ---------- Additions ---------- */
+  .card h3 .ko, .card .ko-title { display: block; font-family: var(--sans); font-weight: 400; font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .venue { font-size: 12px !important; font-weight: 600; letter-spacing: .04em; color: var(--c) !important; margin: 0 0 4px !important; }
+  .notelinks { font-size: 13.5px; margin-top: 6px; }
+  .era { position: relative; list-style: none; text-align: center; padding: 4px 0 56px; z-index: 1; }
+  .era span { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); box-shadow: var(--shadow); }
+  .era span b { color: var(--accent); font-weight: 600; }
+  .press { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+  .press summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 9px 12px; font-size: 13.5px; color: var(--text); }
+  .press summary::-webkit-details-marker { display: none; }
+  .press summary::before { content: "▸"; color: var(--c); transition: transform .2s; display: inline-block; }
+  .press[open] summary::before { transform: rotate(90deg); }
+  .press summary span { font-weight: 600; }
+  .press summary b { color: var(--c); font-weight: 600; }
+  .press summary small { color: var(--muted); font-size: 12px; }
+  .press summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+  .pbody { border-top: 1px solid var(--line); padding: 4px 12px 10px; max-height: 380px; overflow-y: auto; }
+  .plang { font-size: 11px !important; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--c) !important; margin: 10px 0 2px !important; }
+  .plist { list-style: none; margin: 0 !important; padding: 0 !important; }
+  .plist li { padding: 6px 0; border-bottom: 1px solid var(--line); margin: 0 !important; font-size: 13.5px; line-height: 1.45; }
+  .plist li:last-child { border-bottom: 0; }
+  .outlet { display: block; font-weight: 600; font-size: 12px; color: var(--muted); }
+  .hl a { color: var(--text); }
+  .hl a:hover { color: var(--accent); }
+  .ext { color: var(--accent); margin-left: 4px; font-size: 11px; }
+  .nolink { font-size: 10.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; white-space: nowrap; }
+  .award-line { display: flex; gap: 8px; align-items: baseline; margin: 10px 0 0 !important; padding: 8px 12px; border-radius: 8px; background: var(--awd-soft); color: var(--awd) !important; font-size: 13.5px !important; font-weight: 600; }
+  .award-line .trophy { font-size: 12px; }
+  .school { display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--c); background: var(--cs); border-radius: 6px; padding: 3px 9px; white-space: nowrap; }
+  .linknote { font-size: 13px !important; color: var(--muted) !important; margin-top: 8px !important; }
+  .linknote::before { content: "↳ "; color: var(--c); }
+  @media (max-width: 720px) { .era { text-align: left; padding-left: 0; } }
+
+
+  .view { transform-origin: 50% 0; }
+  .flip-btn { font: 600 13px var(--sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .flip-btn.ghost { background: transparent; color: var(--accent); }
+  .flip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #vswitch { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+  .sw-row { flex-basis: 100%; display: flex; justify-content: center; margin-bottom: 2px; }
+  .cv-sec { scroll-margin-top: 190px; }
+  .filters + .view, .filters ~ .view { margin-top: 40px; }
+  .cv { max-width: 860px; margin: 0 auto; padding: 0 16px 80px; }
+  .cv-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; }
+  .cv-paper { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 48px 56px; }
+  .cv-head { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 8px; }
+  .cv-head h2 { font: 600 32px var(--serif); margin: 0 0 6px; }
+  .cv-head p { margin: 2px 0; color: var(--muted); font-size: 14px; }
+  .cv-sec { margin-top: 26px; }
+  .cv-sec h3 { font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .cv-p { margin: 0; font-size: 14.5px; }
+  .cv-e { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 7px 0; font-size: 14.5px; line-height: 1.45; }
+  .cv-when { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13.5px; }
+  .cv-t { font-weight: 600; }
+  .cv-s, .cv-ko, .cv-l { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .cv-aw { color: var(--awd); font-size: 13px; font-weight: 600; margin-top: 3px; }
+  @media (max-width: 720px) { .cv-paper { padding: 28px 20px; } .cv-e { grid-template-columns: 1fr; gap: 2px; } }
+  body.cv-mode .year-chip { display: none !important; }
+  @media print {
+    nav, .hero, footer, .filters, .year-chip, #tlview { display: none !important; }
+    #cvview { display: block !important; transform: none !important; }
+    .cv-paper { border: 0; box-shadow: none; padding: 0; }
+    body { background: #fff; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { opacity: 1; transform: none; transition: none; }
+    .scroll-hint span { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top">Minjae.P</a>
+    <div class="nav-links">
+      <a href="#timeline" data-go="timeline">Timeline</a>
+      <a href="#cv" data-go="cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Economist · Bank of Korea</div>
+  <h1>Minjae Park</h1>
+  <p>I am an economist at the <strong>Bank of Korea</strong>.</p>
+  <!-- Research statement: to be added -->
+  <p>Fields: <strong>Macro-Finance, Financial Friction, Monetary Economics, Banking</strong></p>
+  <div class="pills">
+    <a class="pill primary" href="#">Download CV</a>
+    <a class="pill" href="https://www.linkedin.com/in/minjae-p-575841185/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="pill" href="https://m1njae-p.github.io/Portfolio-for-Oil-Artworks/" target="_blank" rel="noopener">Oil Artworks ↗</a>
+  </div>
+</header>
+
+<div class="filters" id="timeline" role="toolbar" aria-label="Filter timeline">
+  <div class="filters-inner">
+    <div class="sw-row"><button class="flip-btn" id="vswitch" data-go="toggle"><span class="fl-ico" aria-hidden="true">↻</span> <span class="fl-txt">View as CV</span></button></div>
+    <button class="chip" data-f="all" aria-pressed="true">All <span class="n"></span></button>
+    <button class="chip" data-f="education" aria-pressed="false"><span class="sw"></span>Education <span class="n"></span></button>
+    <button class="chip" data-f="research" aria-pressed="false"><span class="sw"></span>Research <span class="n"></span></button>
+    <button class="chip" data-f="policy" aria-pressed="false"><span class="sw"></span>Policy Paper <span class="n"></span></button>
+    <button class="chip" data-f="career" aria-pressed="false"><span class="sw"></span>Career <span class="n"></span></button>
+    <button class="chip" data-f="award" aria-pressed="false"><span class="sw"></span>Award <span class="n"></span></button>
+  </div>
+</div>
+
+<div class="view" id="tlview">
+<ol class="timeline">
+  <div class="track" aria-hidden="true"></div>
+  <div class="fill" aria-hidden="true"></div>
+
+  <li class="item" data-cat="education" data-year="2015–22">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2015–22</span><span class="tag">Education</span><span class="school">Korea University</span></div>
+      <h3>B.A. in Business Administration<br>B.A. in Economics</h3>
+      <p>Coursework concentrated in corporate finance, money and banking, and monetary economics.</p>
+    </div>
+  </li>
+  <li class="item" data-cat="career" data-year="2019">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2019</span><span class="tag">Career</span><span class="status">Internship</span><span class="status">RA</span></div>
+      <h3>Intern, Woori Finance Research Institute</h3>
+      <p>Group Strategy Division · Jul – Sep 2019</p>
+    </div>
+  </li>
+  <li class="item" data-cat="career" data-year="2019–20">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2019–20</span><span class="tag">Career</span><span class="status">Internship</span><span class="status">RA</span></div>
+      <h3>Intern, Mirae Asset Daewoo Securities</h3>
+      <p>Research Center, Global Asset Allocation Division · Oct 2019 – Feb 2020</p>
+    </div>
+  </li>
+  <li class="item" data-cat="research" data-year="2021" data-also="award">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2021</span><span class="tag">Research</span></div>
+      <h3>The Effectiveness of Monetary Policy for Financial Stability: A Structural VAR Analysis of Short-Term Interest Rate Shocks<span class="ko" lang="ko">통화정책의 금융안정 유효성 분석: 구조VAR모형과 단기 이자율 충격을 중심으로</span></h3>
+      <p class="award-line"><span class="trophy" aria-hidden="true">★</span>Honorable Mention · 35th Maeil Business Newspaper Economics Paper Competition</p>
+    </div>
+  </li>
+  <li class="item" data-cat="career" data-year="2021">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2021</span><span class="tag">Career</span><span class="status">Internship</span><span class="status">RA</span></div>
+      <h3>Intern, KPMG</h3>
+      <p>Digital Consulting Division (KT MyData project) · Nov – Dec 2021</p>
+    </div>
+  </li>
+  <li class="era" aria-label="Joined the Bank of Korea"><span><b>Bank of Korea</b> · since Feb 2022</span></li>
+  <li class="item" data-cat="career" data-year="2022">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2022</span><span class="tag">Career</span></div>
+      <h3>Economist, Economic Statistics Department</h3>
+      <p>Bank of Korea · Feb 2022 – Jan 2024</p>
+      <ul>
+        <li>Consumer Survey Index (CSI) and inflation expectations</li>
+        <li>GDP Compiling (Production approach)</li>
+      </ul>
+    </div>
+  </li>
+  <li class="item" data-cat="research" data-year="2023" data-also="award">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2023</span><span class="tag">Research</span></div>
+      <p class="venue">Presented at the Korean Association of Labor Economics</p><h3>Optimal Site Selection for Foreign Workforce Attraction Programs: Building Cities Where People Gather<span class="ko" lang="ko">사람 모이는 도시를 만들기 위한 외국인 인력 유치 사업의 최적 입지 선정</span></h3>
+      <p class="award-line"><span class="trophy" aria-hidden="true">★</span>Second Prize (report category) · Statistics Korea Statistical Data Competition</p>
+    </div>
+  </li>
+  <li class="item" data-cat="education" data-year="2024–26">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2024–26</span><span class="tag">Education</span><span class="school">Seoul National University</span></div>
+      <h3>Master of Public Policy</h3>
+      <p>Sep 2024 – Jul 2026. Coursework completed (GPA 4.01/4.3); degree upon thesis submission. Coursework concentrated in quantitative methods, fiscal policy and CGE modeling.</p>
+    </div>
+  </li>
+  <li class="item" data-cat="career" data-year="2024">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2024</span><span class="tag">Career</span></div>
+      <h3>Economist, International Affairs Department</h3>
+      <p>Bank of Korea · Feb 2024 – Jan 2026</p>
+      <ul>
+        <li>Bilateral currency swap arrangements, the Chiang Mai Initiative Multilateralisation (CMIM) and ASEAN+3 cooperation</li>
+        <li>Support for the BIS Markets Committee</li>
+      </ul>
+    </div>
+  </li>
+  <li class="item" data-cat="research" data-year="2024" data-also="award">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2024</span><span class="tag">Research</span></div>
+      <h3>The Moderating Effect of Demographic Structure on Monetary Policy Transmission Channels<span class="ko" lang="ko">인구구조가 통화정책 파급경로에 미치는 조절효과 분석</span></h3>
+      <p class="award-line"><span class="trophy" aria-hidden="true">★</span>Third Prize · Bank of Korea Internal Research Paper Competition</p>
+    </div>
+  </li>
+  <li class="item" data-cat="career" data-year="2026">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2026</span><span class="tag">Career</span></div>
+      <h3>Economist, Research Department</h3>
+      <p>Bank of Korea · Feb 2026 – present. Started on the Asia-Pacific Economy Team and was selected for the Macroeconomic Analysis Team.</p>
+    </div>
+  </li>
+  <li class="item" data-cat="research" data-year="2026">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2026</span><span class="tag">Research</span><span class="status">Working Paper</span></div>
+      <p class="venue">Presented at the Korea International Economic Association Summer Conference (Aug 2026)</p><h3>Geopolitical Alignment, Geoeconomic Linkages, and Connector Countries: Strategic Behavior in an Integrated and Fragmenting World</h3>
+      <p class="coauth">Minjae Park</p>
+    </div>
+  </li>
+  <li class="item" data-cat="policy" data-year="2026">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2026</span><span class="tag">Policy Paper</span><span class="status">Published · Sep</span></div>
+      <h3>How Are Global Economic Linkages Being Reshaped amid Geopolitical Fragmentation?<span class="ko" lang="ko">지정학적 분절 속 글로벌 경제연계는 어떻게 재편되고 있는가?</span></h3>
+      <ul>
+        <li>Used at the EMEAP Governors' Meeting</li>
+      </ul>
+      <p class="coauth">Minjae Park, Sunyoung Jung, Eun Chong Jeon</p>
+      <p class="notelinks"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11064677&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · <a href="https://www.bok.or.kr/eng/bbs/B0000354/view.do?nttId=11064982&amp;searchCnd=1&amp;searchKwd=&amp;depth2=400427&amp;depth3=400409&amp;depth=400409&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsDataEng&amp;menuNo=400409&amp;oldMenuNo=400409" target="_blank" rel="noopener">Read (English)</a></p>
+      <details class="press">
+        <summary><span>Media coverage</span><b>40 reports</b><small>34 Korean · 6 English</small></summary>
+        <div class="pbody"><p class="plang">English (6)</p><ul class="plist"><li><span class="outlet">The Korea Herald</span><span class="hl"><a href="https://mbiz.heraldcorp.com/article/10871554" target="_blank" rel="noopener"><span lang="en">Why global trade stays resilient amid the US-China trade war — the secret of &#x27;connector countries&#x27;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Asia Business Daily</span><span class="hl"><a href="https://view.asiae.co.kr/en/article/2026091309341119229" target="_blank" rel="noopener"><span lang="en">Amid U.S.-China Tensions, Korea Leverages Connector Countries Like Vietnam</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">SBS News</span><span class="hl"><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008750618" target="_blank" rel="noopener"><span lang="en">BOK: S. Korea Expands ASEAN Transit amid US-China Supply Chain Reconfiguration</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><span lang="en">U.S.-China Direct Trade Falls 40%, but Global Flows Reroute Through Third Countries</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><span lang="en">Korea Reroutes Supply Chains Through Vietnam Amid U.S.-China Rift</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Ground News (aggregator)</span><span class="hl"><a href="https://ground.news/article/fighting-us-and-china-asean-connected-by-economy" target="_blank" rel="noopener"><span lang="en">Bank of Korea: &quot;Supply Chain Restructuring Amid US-China Segmentation… Korea Expands Routes via ASEAN&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li></ul><p class="plang">Korean (34)</p><ul class="plist"><li><span class="outlet">Yonhap News</span><span class="hl"><a href="https://www.koreancenter.or.kr/news/articleView.html?idxno=1409523" target="_blank" rel="noopener"><span lang="ko">한은 &quot;미중 분절 속 공급망 재구성…韓, 아세안 경유 확대&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">News1</span><span class="hl"><a href="https://news.nate.com/view/20260913n07159" target="_blank" rel="noopener"><span lang="ko">美 향하는 韓 반도체, 제1통로는 &#x27;아세안&#x27;…중국 제치고 비중 1위</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Newsis</span><span class="hl"><span lang="ko">한은 &quot;지정학적 분절에도 글로벌 공급망은 지속&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">SBS Biz</span><span class="hl"><a href="https://biz.sbs.co.kr/amp/article/20000334311" target="_blank" rel="noopener"><span lang="ko">한은 &quot;한국, 美中 분절 속 공급망 재구성…아세안 경유 확대&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">MTN (Money Today Broadcasting)</span><span class="hl"><a href="https://news.mtn.co.kr/news-detail/2026091114263480187" target="_blank" rel="noopener"><span lang="ko">美 가는 한국 반도체, 中보다 아세안 더 거친다</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Daegu MBC (TV)</span><span class="hl"><span lang="ko">[글로벌+] 미국과 중국 사이···커넥트 국가로 부상하는 베트남</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Hankook Ilbo</span><span class="hl"><a href="https://www.hankookilbo.com/news/article/A2026091309280002320" target="_blank" rel="noopener"><span lang="ko">빅2 &#x27;미·중&#x27; 교역 40% 줄었는데 세계 교역은 늘었다… 비결은 &#x27;제3국&#x27;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Hankyoreh</span><span class="hl"><span lang="ko">싸우는 미-중, 경제로 잇는 아세안</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Korea Economic Daily</span><span class="hl"><a href="https://www.hankyung.com/article/2026091313421" target="_blank" rel="noopener"><span lang="ko">베트남 거친 韓 수출…美·中 수요 다 잡았다</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><a href="https://www.sedaily.com/article/20090172" target="_blank" rel="noopener"><span lang="ko">美·中 직접교역 40% 줄었지만…세계 교역은 제3국으로 &#x27;우회&#x27;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><a href="https://www.sedaily.com/article/20090369" target="_blank" rel="noopener"><span lang="ko">中 갈등에 공급망 바뀌었다…韓, 베트남 통해 美·中 연결 확대 [Pick코노미]</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Money Today</span><span class="hl"><a href="https://www.mt.co.kr/economy/2026/09/13/2026091221051936875" target="_blank" rel="noopener"><span lang="ko">미중 갈등에도 교역 안 끊겼다…한은 &quot;아세안 거쳐 공급망 재편&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Financial News</span><span class="hl"><a href="https://www.fnnews.com/news/202609111554081540" target="_blank" rel="noopener"><span lang="ko">한은 &quot;미·중 갈등 속 한국 공급망, 베트남 등 커넥터 국가로 빠르게 재편&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Herald Economy</span><span class="hl"><a href="https://biz.heraldcorp.com/article/10871551" target="_blank" rel="noopener"><span lang="ko">미·중 무역전쟁에도 글로벌 교역은 왜 안정적일까…&#x27;제3국의 비밀&#x27; [머니뭐니]</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Asia Economy</span><span class="hl"><a href="https://view.asiae.co.kr/article/2026091309341119229" target="_blank" rel="noopener"><span lang="ko">미·중 갈등에 韓, 베트남 등 커넥터 국가 활용 전략 &quot;공급망 규제 강화시 리스크 커진다&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">eToday</span><span class="hl"><a href="https://www.etoday.co.kr/news/view/2624520" target="_blank" rel="noopener"><span lang="ko">전세계 갈등에도 &#x27;극의 냉전&#x27; 없다⋯&quot;베트남 등이 교역 연결고리&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Digital Times</span><span class="hl"><a href="https://www.dt.co.kr/article/12083565" target="_blank" rel="noopener"><span lang="ko">&#x27;한국 반도체&#x27; 대미 공급망서 아세안 역할 확대…중국 첫 추월</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">iNews24</span><span class="hl"><a href="https://news.nate.com/view/20260913n07440" target="_blank" rel="noopener"><span lang="ko">&#x27;커넥트국가&#x27; 베트남 몸값↑…韓 수출 3분의 1 美·中으로</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Nocut News</span><span class="hl"><a href="https://nocutnews.co.kr/news/6577135" target="_blank" rel="noopener"><span lang="ko">미중 갈등 위기, 간접수출로 돌파… 아세안, &#x27;커넥터 국가&#x27; 급부상</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Metro Seoul</span><span class="hl"><a href="https://www.metroseoul.co.kr/article/20260913500149" target="_blank" rel="noopener"><span lang="ko">대미 공급망 길목 中서 아세안으로…반도체·전자는 이미 역전</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Woman Economy</span><span class="hl"><a href="https://www.womaneconomy.co.kr/news/articleView.html?idxno=258713" target="_blank" rel="noopener"><span lang="ko">미중 갈등 속 주목받는 &#x27;커넥터 국가&#x27;···생산망·최종시장 잇는 중간자</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Today Korea</span><span class="hl"><a href="https://www.todaykorea.co.kr/news/articleView.html?idxno=406035" target="_blank" rel="noopener"><span lang="ko">[이슈PICK+] 미·중 갈등에 공급망 &#x27;우회 연결&#x27; 확대···한국도 아세안 의존도 높아져</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Korea Post</span><span class="hl"><a href="https://www.koreapost.co.kr/news/articleView.html?idxno=88875" target="_blank" rel="noopener"><span lang="ko">[글로벌 리포트] 한은 &quot;미중 분절에도 韓 공급망 연결 지속…아세안 경유 확대&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Financial Newspaper</span><span class="hl"><a href="http://www.efnews.co.kr/news/articleView.html?idxno=132381" target="_blank" rel="noopener"><span lang="ko">한은 &quot;미중 분절 속 공급망 경로 재구성… 韓, 특정 생산거점 의존도 낮추야&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">M Economy News</span><span class="hl"><a href="https://www.m-economynews.com/news/article.html?no=70677" target="_blank" rel="noopener"><span lang="ko">미중 분절에도 韓 공급망 연결 유지...&#x27;커넥터&#x27; 아세안 역할 커졌다</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Langfun Media</span><span class="hl"><a href="https://www.langfunmedia.com/articles/647014" target="_blank" rel="noopener"><span lang="ko">韓 반도체, 베트남 거쳐 美·中 두 시장 잡는다</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Financial Post (Korea)</span><span class="hl"><span lang="ko">한은 &quot;미중 분절 속 공급망 재구성…韓, 아세안 경유 확대&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Korea Insurance Newspaper</span><span class="hl"><span lang="ko">지정학 리스크, 공급망 단절보다 &#x27;경로 재편&#x27;이 변수</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://m.news.nate.com/view/20260913n10943" target="_blank" rel="noopener"><span lang="ko">미·중 싸울수록 존재감 커지는 &#x27;커넥터 국가&#x27; 베트남</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://m.news.nate.com/view/20260914n00130" target="_blank" rel="noopener"><span lang="ko">베트남이 단연 돋보인다…&#x27;정미경중&#x27; 커넥터 국가 부상</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://news.nate.com/view/20260913n11123" target="_blank" rel="noopener"><span lang="ko">베트남 거쳐 미·중으로…미·중 갈등에 제3국 거친 한국 반도체 수출 비중 늘었다</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://news.nate.com/view/20260913n13793" target="_blank" rel="noopener"><span lang="ko">美中갈등에 관세율 오르자…韓, 베트남 우회수출 7.4%P ↑</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://m.news.nate.com/view/20260911n33845" target="_blank" rel="noopener"><span lang="ko">미·중 갈등에 제3국 거친 한국 공급망…미국 &#x27;우회 규제&#x27; 땐 직격탄</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://news.nate.com/view/20260913n09312" target="_blank" rel="noopener"><span lang="ko">한은 &quot;미·중 갈등 속 공급망 완충한 &#x27;커넥터 국가&#x27;…韓도 아세안 경유 급증&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li></ul></div>
+      </details>
+    </div>
+  </li>
+  <li class="item" data-cat="policy" data-year="2026">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2026</span><span class="tag">Policy Paper</span><span class="status">Published · Nov</span></div>
+      <h3>The Economic Effects of Won Appreciation: Differential Impacts Across Sectors and the Potential to Narrow Economic Disparities<span class="ko" lang="ko">원화절상의 경제적 영향: 부문별 파급 차별화와 양극화 완화 가능성</span></h3>
+      <p class="coauth">Co-author (7 authors) · BOK Issue Note 2026-30</p>
+      <p class="notelinks"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11066803&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · <a href="https://www.bok.or.kr/eng/bbs/B0000354/view.do?nttId=11066941&amp;searchCnd=1&amp;searchKwd=&amp;depth2=400427&amp;depth3=400409&amp;depth=400409&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsDataEng&amp;menuNo=400409&amp;oldMenuNo=400409" target="_blank" rel="noopener">Read (English)</a></p>
+      <details class="press">
+        <summary><span>Media coverage</span><b>46 reports</b><small>41 Korean · 5 English</small></summary>
+        <div class="pbody"><p class="plang">English (5)</p><ul class="plist"><li><span class="outlet">The Korea Herald</span><span class="hl"><a href="https://biz.heraldcorp.com/article/10942737" target="_blank" rel="noopener"><span lang="en">10% won appreciation would cut household living costs by $124 a year: BOK</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><a href="https://en.sedaily.com/economy/2026/11/19/10-percent-won-gain-would-cut-household-living-costs-by" target="_blank" rel="noopener"><span lang="en">10% Won Gain Would Cut Household Living Costs by 165,000 Won a Year</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><a href="https://en.sedaily.com/economy/2026/11/20/feds-waller-signals-possible-half-point-hike-lifting" target="_blank" rel="noopener"><span lang="en">A 10% Rise in the Won Would Save Households 165,000 Won a Year (daily briefing)</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">SBS News</span><span class="hl"><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008853703" target="_blank" rel="noopener"><span lang="en">BOK: 10% Drop in Exchange Rate to Save Households 165,000 Won Annually in Living Costs</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">SBS News (Economy 365)</span><span class="hl"><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008855388" target="_blank" rel="noopener"><span lang="en">BOK: 10% Drop in Exchange Rate Saves Households KRW 165,000 Annually in Living Costs</span><span class="ext" aria-hidden="true">↗</span></a></span></li></ul><p class="plang">Korean (41)</p><ul class="plist"><li><span class="outlet">Yonhap News</span><span class="hl"><a href="https://www.koreancenter.or.kr/news/articleView.html?idxno=1442010" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 10% 하락하면 가구당 생활비 연 16만5천원 절감&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">SBS</span><span class="hl"><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008853693" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 10% 하락하면 가구당 생활비 연 16만 5천 원 절감&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Korea Economic TV</span><span class="hl"><a href="https://news.nate.com/view/20261119n38786" target="_blank" rel="noopener"><span lang="ko">&quot;월 16만원 아낀다&quot;…&#x27;환율 하락 나랑 무슨 상관?&#x27; 했는데, 뜻밖의 수혜</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Newsis</span><span class="hl"><a href="https://www.fnnews.com/news/202611191203382502" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 하락, IT 수출기업과 다른 부문 격차 완화&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Edaily</span><span class="hl"><a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02801126645647360" target="_blank" rel="noopener"><span lang="ko">원화 10% 강세면 생활비 16만원 아낀다…&quot;양극화 완화 기대&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Korea Economic Daily</span><span class="hl"><a href="https://www.hankyung.com/article/202611197827v" target="_blank" rel="noopener"><span lang="ko">가만히 있어도 16만원 아낀다?…환율에 숨은 뜻밖의 효과 [머니팁]</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><a href="https://m.sedaily.com/article/20116604" target="_blank" rel="noopener"><span lang="ko">원화가치 10% 오르면 생활비 가구당 年 16만5000원 아낀다</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Economic Daily</span><span class="hl"><span lang="ko">&#x27;원화 강세→양극화 완화&#x27; 재조명한 한은…추가 금리 인상 여지 남기나</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Herald Economy</span><span class="hl"><a href="https://biz.heraldcorp.com/article/10942736" target="_blank" rel="noopener"><span lang="ko">&quot;원화 가치 10% 오르면 가구당 생활비 연 16만5000원 감소&quot; [머니뭐니]</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Hankyoreh</span><span class="hl"><span lang="ko">&quot;원화 절상, 부문 간 양극화 완화에 기여할 것&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Asia Economy</span><span class="hl"><a href="https://view.asiae.co.kr/article/2026111913124437291" target="_blank" rel="noopener"><span lang="ko">&quot;원화가격 10% 오르면 가구당 연 16.5만원 아껴…양극화 완화&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Aju Business Daily</span><span class="hl"><a href="https://www.ajunews.com/view/20261119102142406" target="_blank" rel="noopener"><span lang="ko">한은 &quot;원화가치 10% 오르면 가구당 생활비 16만5000원 절감&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">eToday</span><span class="hl"><a href="https://www.etoday.co.kr/news/view/2650360" target="_blank" rel="noopener"><span lang="ko">한은 &quot;원화 강세, 상당기간 지속⋯&#x27;채산성 악화&#x27; 수출기업 타격 제한적&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Newspim</span><span class="hl"><a href="https://www.newspim.com/news/view/20261119000504" target="_blank" rel="noopener"><span lang="ko">원화 10% 절상 시 내수기업 수익성 개선…&quot;양극화 완화 가능&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Daehan Economy</span><span class="hl"><a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611191356597930802" target="_blank" rel="noopener"><span lang="ko">한은, &quot;원화 10% 절상 땐 건설업 영업이익률 1%p 개선&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Digital Times</span><span class="hl"><span lang="ko">환율 10% 하락하면 가구당 연간 생활비 16만원 절감… &quot;양극화 완화 기여&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Metro Seoul</span><span class="hl"><a href="https://www.metroseoul.co.kr/article/20261119500141" target="_blank" rel="noopener"><span lang="ko">환율 10% 하락 땐 가구당 생활비 연 16만5000원 절감</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">The Fact</span><span class="hl"><a href="https://news.tf.co.kr/read/economy/2391086.htm" target="_blank" rel="noopener"><span lang="ko">&quot;원화 강세, 내수 회복에 긍정적&quot;…한은 &quot;성장 편중 완화 기대&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Dailian</span><span class="hl"><span lang="ko">원화 10% 오르면 가구당 연 16.5만원 절감…저소득층에 더 유리</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">News Tomato</span><span class="hl"><a href="https://www.newstomato.com/ReadNews.aspx?no=1321109" target="_blank" rel="noopener"><span lang="ko">&quot;원홧값 10% 오르면 생활비 연 16.5만원 절감…양극화 완화&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Seoul Finance</span><span class="hl"><a href="https://www.seoulfn.com/news/articleView.html?idxno=643316" target="_blank" rel="noopener"><span lang="ko">한은 &quot;원화 10% 절상 시 기업 영업이익률 1.4%p ↑···양극화 완화 기여&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Ezy Economy</span><span class="hl"><a href="https://www.ezyeconomy.com/news/articleView.html?idxno=242011" target="_blank" rel="noopener"><span lang="ko">&quot;환율 내리면 장바구니 가벼워진다&quot;…원화 10% 절상 시 가구 생활비 연 16만5000원↓</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Tax &amp; Finance News</span><span class="hl"><a href="https://www.tfmedia.co.kr/news/article.html?no=209032" target="_blank" rel="noopener"><span lang="ko">환율 10% 하락의 경제학…가계 생활비 줄고 내수기업 수익성 개선</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Economic Review</span><span class="hl"><a href="https://www.econovill.com/news/articleView.html?idxno=757861" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 10% 내리면 가구당 생활비 연 16만5천원 절감&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">SR Times</span><span class="hl"><a href="http://www.srtimes.kr/news/articleView.html?idxno=218100" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 10% 하락하면 가구당 생활비 연 16만5000원 절감…저소득층에 더 유리&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Point Daily</span><span class="hl"><a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=326639" target="_blank" rel="noopener"><span lang="ko">환율 10% 하락 생활비 효과 16만5000원…식료품·에너지·외식이 78%</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Special Economy</span><span class="hl"><a href="https://www.speconomy.com/news/articleView.html?idxno=420217" target="_blank" rel="noopener"><span lang="ko">원화 강세에 내수기업 숨통…한은 &quot;성장 격차 완화&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Today Korea</span><span class="hl"><a href="https://www.todaykorea.co.kr/news/articleView.html?idxno=408829" target="_blank" rel="noopener"><span lang="ko">원화절상에 양극화 완화 기대···내수기업 수익성 높이고 저소득층 생활비 낮춰</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Issue Edico</span><span class="hl"><a href="https://www.issueedico.co.kr/news/article.html?no=38950" target="_blank" rel="noopener"><span lang="ko">&quot;원화 강세, 저소득층 숨통 틔운다&quot; 원화 10% 절상 시 가구당 생활비 &#x27;16.5만 원&#x27; 절감 분석</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Financial Consumer News</span><span class="hl"><a href="https://www.newsfc.co.kr/news/articleView.html?idxno=82591" target="_blank" rel="noopener"><span lang="ko">원화 10% 절상 시 내수기업 수익성 개선…&quot;양극화 완화 가능&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Data Tooza</span><span class="hl"><a href="https://www.datatooza.com/article/20261119163910448e0ef97cc97_80" target="_blank" rel="noopener"><span lang="ko">한은, 원화 10% 절상 시 가구당 생활비 16만5천원 절감 분석</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Sidae</span><span class="hl"><a href="https://www.sidae.com/article/2026111915254976520" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 10% 떨어지면 연 생활비 16만원 감소&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">JN News</span><span class="hl"><a href="https://www.jnnews.co.kr/news/view.php?idx=435909" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 10% 하락하면 가구당 생활비 연 16만5천원 절감&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Sankyung Ilbo</span><span class="hl"><a href="https://www.sankyungilbo.com/news/articleView.html?idxno=540378" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 하락, IT 수출기업과 다른 부문 격차 완화&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Korea International Trade Association</span><span class="hl"><a href="https://www.kita.net/board/totalTradeNews/totalTradeNewsDetail.do?no=106287&amp;siteId=6" target="_blank" rel="noopener"><span lang="ko">한은 &quot;환율 10% 하락하면 가구당 생활비 연 16만5천원 절감&quot; (KITA trade news)</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">JoongAng Economy News</span><span class="hl"><span lang="ko">한은 &quot;원화 강세, 저소득층·내수기업에 더 이득&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Finance Today</span><span class="hl"><span lang="ko">환율 10% 떨어지면 가구당 생활비 연 16.5만 원 절감…&quot;저소득층 구매력 높여 양극화 완화&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Media Pen</span><span class="hl"><span lang="ko">&quot;원화 강세, 수출기업엔 부담…내수기업·저소득층엔 호재&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://news.nate.com/view/20261120n00403" target="_blank" rel="noopener"><span lang="ko">&quot;원-달러 환율 10% 하락하면 가구 생활비 年 16만원 절감&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://m.news.nate.com/view/20261119n24107" target="_blank" rel="noopener"><span lang="ko">환율 10% 내리면 가구 생활비 연 16만5000원↓…수출·내수 기업 격차도 축소</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Outlet unconfirmed (via Nate)</span><span class="hl"><a href="https://m.news.nate.com/view/20261119n24129" target="_blank" rel="noopener"><span lang="ko">원화값 10% 오르면 가구당 연 16.5만원 아낀다…저소득층 효과 더 커</span><span class="ext" aria-hidden="true">↗</span></a></span></li></ul></div>
+      </details>
+    </div>
+  </li>
+  <li class="item" data-cat="policy" data-year="2026">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2026</span><span class="tag">Policy Paper</span><span class="status">Published · Dec</span></div>
+      <h3>Transmission of Rate Hikes through Corporate Balance Sheets: Financial Effects and Real and Financial Responses<span class="ko" lang="ko">기업 대차대조표를 통한 금리상승의 파급효과: 재무영향과 실물·금융 반응을 중심으로</span></h3>
+      <p class="coauth">Co-author (2 authors) · BOK Issue Note 2026-40</p>
+      <p class="notelinks"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11068063&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a></p>
+      <details class="press">
+        <summary><span>Media coverage</span><b>25 reports</b><small>23 Korean · 2 English</small></summary>
+        <div class="pbody"><p class="plang">English (2)</p><ul class="plist"><li><span class="outlet">AJP (Aju Press)</span><span class="hl"><span lang="en">Chip cash blunts bite of rate hikes: BOK</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Nocut News English</span><span class="hl"><span lang="en">BOK: Higher Rates Raise Interest Income, Offsetting Half of Interest Burden</span> <span class="nolink">link pending</span></span></li></ul><p class="plang">Korean (23)</p><ul class="plist"><li><span class="outlet">Yonhap News</span><span class="hl"><a href="https://www.koreancenter.or.kr/news/articleView.html?idxno=1457787" target="_blank" rel="noopener"><span lang="ko">한은 &quot;금리 상승에 기업 이자부담 절반 상쇄…중소기업은 취약&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">News1</span><span class="hl"><a href="https://www.news1.kr/economy/trend/6395004" target="_blank" rel="noopener"><span lang="ko">반도체 호황에 금리 인상 효과↓…상장사 부담 절반 넘게 &#x27;급감&#x27;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">YTN</span><span class="hl"><a href="https://www.ytn.co.kr/_ln/0102_202612221200134742" target="_blank" rel="noopener"><span lang="ko">Broadcast report (headline to be confirmed)</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">SBS Biz</span><span class="hl"><a href="https://biz.sbs.co.kr/amp/article/20000354356" target="_blank" rel="noopener"><span lang="ko">반도체 호황에 기업들 &#x27;금리 내성&#x27; 커졌다…긴축 효과 &#x27;약화&#x27;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Financial News</span><span class="hl"><a href="https://www.fnnews.com/news/202612221104121036" target="_blank" rel="noopener"><span lang="ko">한은 &quot;금리 1%p 오르면 기업들 예금이자로 절반 방어&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Financial News</span><span class="hl"><a href="https://www.fnnews.com/news/202612221810238079" target="_blank" rel="noopener"><span lang="ko">반도체 호황에 금융자산 불어난 대기업.. &quot;금리 올라도 이자부담 작을 수도&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Asia Economy</span><span class="hl"><a href="https://view.asiae.co.kr/article/2026122212364545457" target="_blank" rel="noopener"><span lang="ko">&quot;금리 1%p 오르면 기업 순부담 0.49% 증가…이자수익이 절반 방어&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">eToday</span><span class="hl"><a href="https://www.etoday.co.kr/news/view/2663905" target="_blank" rel="noopener"><span lang="ko">금리 1% 뛸때 기업 이자수익이 절반 방어⋯&quot;반도체 중심 완충여력 ↑&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Herald Economy</span><span class="hl"><a href="https://biz.heraldcorp.com/article/10977260" target="_blank" rel="noopener"><span lang="ko">금리 1%P 오르면 기업 이자부담 절반 상쇄…중소기업은 &#x27;빚 폭탄&#x27;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Newspim</span><span class="hl"><a href="https://www.newspim.com/news/view/20261222000603" target="_blank" rel="noopener"><span lang="ko">반도체 호황에 기업 금리상승 부담 줄어…&quot;긴축효과 작을 수도&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Aju Business Daily</span><span class="hl"><a href="https://ajunews.com/view/20261222103811506" target="_blank" rel="noopener"><span lang="ko">금리 상승기도 호재로…현금 쌓은 기업은 투자 늘렸다</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Digital Times</span><span class="hl"><a href="https://www.dt.co.kr/article/12101895" target="_blank" rel="noopener"><span lang="ko">금리 올라도 기업 부담 절반은 이자수익으로 상쇄…中企·부동산업은 취약</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">New Daily</span><span class="hl"><a href="https://biz.newdaily.co.kr/site/data/html/2026/12/22/2026122250205.html" target="_blank" rel="noopener"><span lang="ko">금리 1%p 오르면 기업 순부담률 0.49% … 중소기업은 고금리 직격탄</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Nocut News</span><span class="hl"><a href="https://www.nocutnews.co.kr/news/6625484" target="_blank" rel="noopener"><span lang="ko">한은 &quot;금리 상승시 이자수익 증가로 이자부담 절반 완충&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Hankyoreh</span><span class="hl"><span lang="ko">중기 70% 금융자산보다 차입금 더 많아…대기업 49%</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Seoul Finance</span><span class="hl"><a href="https://www.seoulfn.com/news/articleView.html?idxno=646446" target="_blank" rel="noopener"><span lang="ko">한은 &quot;금리 올려도 대기업 &#x27;긴축효과&#x27; 제한적···이자수익이 비용 증가분 상쇄&quot;</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Business Plus</span><span class="hl"><a href="https://www.businessplus.kr/news/articleView.html?idxno=121900" target="_blank" rel="noopener"><span lang="ko">금리 충격 흡수 여력 좋아졌지만…중소기업은 여전히 불안</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">SR Times</span><span class="hl"><a href="http://www.srtimes.kr/news/articleView.html?idxno=221059" target="_blank" rel="noopener"><span lang="ko">금리 1%포인트 오르면 기업 이자부담 절반 상쇄…중소기업은 취약</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Sidae</span><span class="hl"><a href="https://www.sidae.com/article/2026122213243783387" target="_blank" rel="noopener"><span lang="ko">Explainer article (headline to be confirmed)</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">Economic Review</span><span class="hl"><span lang="ko">한은 &quot;금리 1%p 오르면 빚 많은 기업, 3년 뒤 유형자산 2.9% 감소&quot;</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Ziksir</span><span class="hl"><a href="https://www.ziksir.com/news/articleView.html?idxno=158032" target="_blank" rel="noopener"><span lang="ko">[금융 직썰] 같은 금리, 다른 충격…반도체 호황에 가려진 중소기업 부담</span><span class="ext" aria-hidden="true">↗</span></a></span></li><li><span class="outlet">FO Economy</span><span class="hl"><span lang="ko">금리 올라도 기업 이자부담 절반은 예금 등으로 상쇄⋯중소기업은 취약</span> <span class="nolink">link pending</span></span></li><li><span class="outlet">Korea Real Estate News</span><span class="hl"><a href="https://www.karnews.or.kr/news/articleView.html?idxno=27052" target="_blank" rel="noopener"><span lang="ko">반도체 호황에 금리 인상 효과↓…상장사 부담 절반 넘게 &#x27;급감&#x27;</span><span class="ext" aria-hidden="true">↗</span></a></span></li></ul></div>
+      </details>
+    </div>
+  </li>
+  <li class="item future" data-cat="policy" data-year="2027">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2027</span><span class="tag">Policy Paper</span><span class="status">In progress</span></div>
+      <h3>The Financial Intermediation Channel and Corporate Investment: Focusing on Bank Liquidity Creation<span class="ko" lang="ko">금융중개 경로와 기업투자: 유동성창출을 중심으로</span></h3>
+      <p class="coauth">First author · BOK Issue Note</p>
+    </div>
+  </li>
+  <li class="item future" data-cat="research" data-year="2027">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2027</span><span class="tag">Research</span><span class="status">In progress</span></div>
+      <h3>Sinners' Space: Measuring Fiscal Space under Original Sin Redux</h3>
+    </div>
+  </li>
+  <li class="item future" data-cat="research" data-year="2028">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">2028</span><span class="tag">Research</span><span class="status">In progress</span></div>
+      <h3>Liquidity and Collateral Channel of Bank</h3>
+    </div>
+  </li>
+  <li class="item future" data-cat="education" data-year="Next">
+    <span class="dot"></span>
+    <div class="card">
+      <div class="meta"><span class="year">Next</span><span class="tag">Education</span><span class="status">Preparing</span></div>
+      <h3>Ph.D. in Economics</h3>
+    </div>
+  </li>
+</ol>
+<p class="empty" hidden>No entries in this category yet.</p>
+</div>
+
+<div class="view cv" id="cvview" hidden>
+  <article class="cv-paper">
+    <header class="cv-head">
+      <h2>Minjae Park</h2>
+      <p>Economist, Bank of Korea · Seoul</p>
+      <p><a href="mailto:minjae.p@bok.or.kr">minjae.p@bok.or.kr</a> · <a href="https://www.linkedin.com/in/minjae-p-575841185/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </header>
+    <section class="cv-sec"><h3>Fields</h3><p class="cv-p">Macro-Finance, Financial Friction, Monetary Economics, Banking</p></section>
+    <section class="cv-sec" id=cv-education><h3>Education</h3><div class="cv-e"><div class="cv-when">Next</div><div class="cv-what"><div class="cv-t">Ph.D. in Economics</div></div></div><div class="cv-e"><div class="cv-when">2024–2026</div><div class="cv-what"><div class="cv-t">Master of Public Policy, Seoul National University</div><div class=cv-s>Coursework completed (GPA 4.01/4.3); degree upon thesis submission</div></div></div><div class="cv-e"><div class="cv-when">2015–2022</div><div class="cv-what"><div class="cv-t">B.A. in Business Administration<br>B.A. in Economics</div><div class=cv-s>Korea University</div></div></div></section>
+    <section class="cv-sec" id=cv-career><h3>Professional Experience</h3><div class="cv-e"><div class="cv-when">2026–present</div><div class="cv-what"><div class="cv-t">Economist, Research Department, Bank of Korea</div><div class=cv-s>Macroeconomic Analysis Team (previously Asia-Pacific Economy Team)</div></div></div><div class="cv-e"><div class="cv-when">2024–2026</div><div class="cv-what"><div class="cv-t">Economist, International Affairs Department, Bank of Korea</div><div class=cv-s>Bilateral currency swaps, CMIM and ASEAN+3 cooperation; support for the BIS Markets Committee</div></div></div><div class="cv-e"><div class="cv-when">2022–2024</div><div class="cv-what"><div class="cv-t">Economist, Economic Statistics Department, Bank of Korea</div><div class=cv-s>Consumer Survey Index and inflation expectations; GDP compiling (production approach)</div></div></div><div class="cv-e"><div class="cv-when">2021</div><div class="cv-what"><div class="cv-t">Intern, KPMG</div><div class=cv-s>Digital Consulting Division</div></div></div><div class="cv-e"><div class="cv-when">2019–2020</div><div class="cv-what"><div class="cv-t">Intern, Mirae Asset Daewoo Securities</div><div class=cv-s>Research Center, Global Asset Allocation Division</div></div></div><div class="cv-e"><div class="cv-when">2019</div><div class="cv-what"><div class="cv-t">Intern, Woori Finance Research Institute</div><div class=cv-s>Group Strategy Division</div></div></div></section>
+    <section class="cv-sec" id=cv-research><h3>Research</h3><div class="cv-e"><div class="cv-when">2026</div><div class="cv-what"><div class="cv-t">Geopolitical Alignment, Geoeconomic Linkages, and Connector Countries: Strategic Behavior in an Integrated and Fragmenting World</div><div class=cv-s>Working paper · Presented at the Korea International Economic Association Summer Conference, Aug 2026</div></div></div><div class="cv-e"><div class="cv-when">2024</div><div class="cv-what"><div class="cv-t">The Moderating Effect of Demographic Structure on Monetary Policy Transmission Channels</div><div class="cv-ko" lang="ko">인구구조가 통화정책 파급경로에 미치는 조절효과 분석</div><div class="cv-aw">★ Third Prize, Bank of Korea Internal Research Paper Competition</div></div></div><div class="cv-e"><div class="cv-when">2023</div><div class="cv-what"><div class="cv-t">Optimal Site Selection for Foreign Workforce Attraction Programs: Building Cities Where People Gather</div><div class=cv-s>Presented at the Korean Association of Labor Economics</div><div class="cv-ko" lang="ko">사람 모이는 도시를 만들기 위한 외국인 인력 유치 사업의 최적 입지 선정</div><div class="cv-aw">★ Second Prize (report category), Statistics Korea Statistical Data Competition</div></div></div><div class="cv-e"><div class="cv-when">2021</div><div class="cv-what"><div class="cv-t">The Effectiveness of Monetary Policy for Financial Stability: A Structural VAR Analysis of Short-Term Interest Rate Shocks</div><div class="cv-ko" lang="ko">통화정책의 금융안정 유효성 분석: 구조VAR모형과 단기 이자율 충격을 중심으로</div><div class="cv-aw">★ Honorable Mention, 35th Maeil Business Newspaper Economics Paper Competition</div></div></div></section>
+    <section class="cv-sec"><h3>Work in Progress</h3><div class="cv-e"><div class="cv-when"></div><div class="cv-what"><div class="cv-t">Sinners' Space: Measuring Fiscal Space under Original Sin Redux</div></div></div><div class="cv-e"><div class="cv-when"></div><div class="cv-what"><div class="cv-t">Liquidity and Collateral Channel of Bank</div></div></div></section>
+    <section class="cv-sec" id=cv-policy><h3>Policy Papers (BOK Issue Notes)</h3><div class="cv-e"><div class="cv-when">Dec 2026</div><div class="cv-what"><div class="cv-t">Transmission of Rate Hikes through Corporate Balance Sheets: Financial Effects and Real and Financial Responses</div><div class=cv-s>Co-author (2 authors) · Issue Note 2026-40</div><div class="cv-ko" lang="ko">기업 대차대조표를 통한 금리상승의 파급효과: 재무영향과 실물·금융 반응을 중심으로</div><div class="cv-l"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11068063&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · 25 media reports</div></div></div><div class="cv-e"><div class="cv-when">Nov 2026</div><div class="cv-what"><div class="cv-t">The Economic Effects of Won Appreciation: Differential Impacts Across Sectors and the Potential to Narrow Economic Disparities</div><div class=cv-s>Co-author (7 authors) · Issue Note 2026-30</div><div class="cv-ko" lang="ko">원화절상의 경제적 영향: 부문별 파급 차별화와 양극화 완화 가능성</div><div class="cv-l"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11066803&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · <a href="https://www.bok.or.kr/eng/bbs/B0000354/view.do?nttId=11066941&amp;searchCnd=1&amp;searchKwd=&amp;depth2=400427&amp;depth3=400409&amp;depth=400409&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsDataEng&amp;menuNo=400409&amp;oldMenuNo=400409" target="_blank" rel="noopener">Read (English)</a> · 46 media reports</div></div></div><div class="cv-e"><div class="cv-when">Sep 2026</div><div class="cv-what"><div class="cv-t">How Are Global Economic Linkages Being Reshaped amid Geopolitical Fragmentation?</div><div class=cv-s>Minjae Park, Sunyoung Jung, Eun Chong Jeon · Used at the EMEAP Governors' Meeting</div><div class="cv-ko" lang="ko">지정학적 분절 속 글로벌 경제연계는 어떻게 재편되고 있는가?</div><div class="cv-l"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11064677&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · <a href="https://www.bok.or.kr/eng/bbs/B0000354/view.do?nttId=11064982&amp;searchCnd=1&amp;searchKwd=&amp;depth2=400427&amp;depth3=400409&amp;depth=400409&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsDataEng&amp;menuNo=400409&amp;oldMenuNo=400409" target="_blank" rel="noopener">Read (English)</a> · 40 media reports</div></div></div><div class="cv-e"><div class="cv-when">In progress</div><div class="cv-what"><div class="cv-t">The Financial Intermediation Channel and Corporate Investment: Focusing on Bank Liquidity Creation</div><div class=cv-s>First author</div><div class="cv-ko" lang="ko">금융중개 경로와 기업투자: 유동성창출을 중심으로</div></div></div></section>
+    <section class="cv-sec" id=cv-award><h3>Honors &amp; Awards</h3><div class="cv-e"><div class="cv-when">2024</div><div class="cv-what"><div class="cv-t">Third Prize, Bank of Korea Internal Research Paper Competition</div></div></div><div class="cv-e"><div class="cv-when">2023</div><div class="cv-what"><div class="cv-t">Second Prize (report category), Statistics Korea Statistical Data Competition</div></div></div><div class="cv-e"><div class="cv-when">2021</div><div class="cv-what"><div class="cv-t">Honorable Mention, 35th Maeil Business Newspaper Economics Paper Competition</div></div></div></section>
+  </article>
+</div>
+
+
+<footer id="contact">
+  <div class="foot">
+    <h2>Contact</h2>
+    <p>Bank of Korea, Seoul</p>
+    <p><a href="mailto:minjae.p@bok.or.kr">minjae.p@bok.or.kr</a></p>
+    <p><a href="mailto:econ.minjae.p@outlook.com">econ.minjae.p@outlook.com</a></p>
+  </div>
+</footer>
+
+<div class="year-chip" aria-hidden="true"></div>
+
+<script>
+  const timeline = document.querySelector('.timeline');
+  const fill = document.querySelector('.fill');
+  const items = [...document.querySelectorAll('.item')];
+  const chip = document.querySelector('.year-chip');
+  const chips = [...document.querySelectorAll('.chip')];
+  const empty = document.querySelector('.empty');
+  let ticking = false;
+
+  // counts on chips
+  chips.forEach(c => {
+    const f = c.dataset.f;
+    const n = f === 'all' ? items.length : items.filter(i => i.dataset.cat === f || i.dataset.also === f).length;
+    c.querySelector('.n').textContent = n;
+  });
+
+  function layout() {
+    let k = 0;
+    for (const it of items) {
+      if (it.hidden) continue;
+      it.classList.toggle('right', k % 2 === 1);
+      k++;
+    }
+    empty.hidden = k > 0;
+    timeline.style.display = k > 0 ? '' : 'none';
+  }
+
+  function applyFilter(f) {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+    items.forEach(it => { it.hidden = !(f === 'all' || it.dataset.cat === f || it.dataset.also === f); });
+    layout();
+    update();
+  }
+  chips.forEach(c => c.addEventListener('click', () => applyFilter(c.dataset.f)));
+
+  function update() {
+    ticking = false;
+    const vh = window.innerHeight;
+    const trigger = vh * 0.6;
+    const r = timeline.getBoundingClientRect();
+    const trackTop = 48, trackBottom = 120;
+    const h = Math.min(r.height - trackTop - trackBottom, Math.max(0, trigger - r.top - trackTop));
+    fill.style.height = Math.max(0, h) + 'px';
+
+    let current = null;
+    for (const it of items) {
+      if (it.hidden) continue;
+      const d = it.querySelector('.dot').getBoundingClientRect();
+      const y = d.top + d.height / 2;
+      if (y < vh * 0.92) it.classList.add('in');
+      const passed = y < trigger;
+      it.classList.toggle('passed', passed);
+      if (passed) current = it;
+    }
+    const inView = r.top < trigger && r.bottom > vh * 0.3;
+    chip.classList.toggle('show', !!current && inView);
+    if (current) chip.textContent = current.dataset.year;
+  }
+
+  document.querySelectorAll('.press').forEach(d => d.addEventListener('toggle', update));
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  layout();
+  update();
+
+  (function(){
+    const btn = document.querySelector('.pill.primary');
+    if (!btn) return;
+    const orig = btn.textContent; let t;
+    btn.style.whiteSpace = 'nowrap'; btn.style.justifyContent = 'center'; btn.style.textAlign = 'center';
+    const lock = () => { const cur = btn.textContent; btn.style.width = ''; let m = 0; for (const x of [orig, 'In progress']) { btn.textContent = x; m = Math.max(m, btn.getBoundingClientRect().width); } btn.textContent = cur; btn.style.width = Math.ceil(m) + 'px'; };
+    addEventListener('resize', lock);
+    lock(); document.fonts && document.fonts.ready.then(lock);
+    const spin = (txt) => {
+      const a = btn.animate([{transform:'rotateX(0)'},{transform:'rotateX(90deg)'}], {duration:160, easing:'ease-in'});
+      a.onfinish = () => { btn.textContent = txt; btn.animate([{transform:'rotateX(-90deg)'},{transform:'rotateX(0)'}], {duration:200, easing:'ease-out'}); };
+    };
+    btn.addEventListener('click', ev => {
+      ev.preventDefault();
+      clearTimeout(t);
+      if (btn.textContent === orig) { spin('In progress'); t = setTimeout(() => spin(orig), 2000); }
+      else spin(orig);
+    });
+  })();
+
+  (function(){
+    const tv = document.getElementById('tlview'), cvv = document.getElementById('cvview');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let busy = false;
+    const sw = document.getElementById('vswitch'), bar = document.querySelector('.filters');
+    const label = () => {
+      const cv = !cvv.hidden;
+      sw.querySelector('.fl-txt').textContent = cv ? 'View as timeline' : 'View as CV';
+      sw.querySelector('.fl-ico').textContent = cv ? '↺' : '↻';
+    };
+    const lockW = () => { const t = sw.querySelector('.fl-txt'), cur = t.textContent; sw.style.width = ''; let m = 0;
+      for (const x of ['View as CV','View as timeline']) { t.textContent = x; m = Math.max(m, sw.getBoundingClientRect().width); }
+      t.textContent = cur; sw.style.width = Math.ceil(m) + 'px'; };
+    lockW(); document.fonts && document.fonts.ready.then(lockW);
+    function show(to, scroll) {
+      if (to === 'toggle') to = cvv.hidden ? 'cv' : 'timeline';
+      const from = to === 'cv' ? tv : cvv, next = to === 'cv' ? cvv : tv;
+      const stuck = () => bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 1;
+      const toTop = () => { const y = tv.parentNode && (bar.offsetTop - parseFloat(getComputedStyle(bar).top)); window.scrollTo({top: y, behavior: 'auto'}); };
+      if (busy) return;
+      if (!next.hidden) { if (scroll) toTop(); return; }
+      busy = true;
+      const wasStuck = stuck();
+      const swap = () => {
+        from.hidden = true; next.hidden = false;
+        document.body.classList.toggle('cv-mode', to === 'cv');
+        label();
+        const all = document.querySelector('.filters .chip[data-f=all]');
+        if (to !== 'cv') { all.click(); layout(); update(); } else document.querySelectorAll('.filters .chip').forEach(x => x.setAttribute('aria-pressed', x === all ? 'true' : 'false'));
+        if (wasStuck || scroll === 'nav') toTop();
+      };
+      if (reduce) { swap(); busy = false; return; }
+      sw.animate([{transform:'rotateX(0)'},{transform:'rotateX(360deg)'}], {duration:600, easing:'ease-in-out'});
+      from.animate([{transform:'perspective(1600px) rotateY(0)', opacity:1},{transform:'perspective(1600px) rotateY(90deg)', opacity:.4}], {duration:280, easing:'ease-in'}).onfinish = () => {
+        swap();
+        next.animate([{transform:'perspective(1600px) rotateY(-90deg)', opacity:.4},{transform:'perspective(1600px) rotateY(0)', opacity:1}], {duration:320, easing:'ease-out'}).onfinish = () => { busy = false; };
+      };
+    }
+    document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', ev => {
+      ev.preventDefault(); const nav = !!a.closest('nav');
+      const tgt = a.dataset.go === 'toggle' ? (cvv.hidden ? 'cv' : 'timeline') : a.dataset.go;
+      show(tgt, nav ? 'nav' : false);
+      try { history.replaceState(null, '', tgt === 'cv' ? '#cv' : '#timeline'); } catch (_) {}
+    }));
+    document.querySelectorAll('.filters .chip').forEach(c => c.addEventListener('click', ev => {
+      if (cvv.hidden) return;
+      ev.stopImmediatePropagation();
+      document.querySelectorAll('.filters .chip').forEach(x => x.setAttribute('aria-pressed', x === c ? 'true' : 'false'));
+      const f = c.dataset.f;
+      const tgt = f === 'all' ? cvv : document.getElementById('cv-' + f);
+      const off = bar.getBoundingClientRect().height + parseFloat(getComputedStyle(bar).top) + 16;
+      window.scrollTo({top: tgt.getBoundingClientRect().top + scrollY - off, behavior: reduce ? 'auto' : 'smooth'});
+    }, true));
+    if (location.hash === '#cv') { tv.hidden = true; cvv.hidden = false; document.body.classList.add('cv-mode'); label(); }
+  })();
+</script>
+</body>
+</html>
