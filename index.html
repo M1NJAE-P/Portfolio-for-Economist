@@ -267,6 +267,14 @@
   .cv-s, .cv-ko, .cv-l { color: var(--muted); font-size: 13px; margin-top: 2px; }
   #cv-education .cv-s { color: var(--text); font-size: 14px; }
   .cv-n { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .cv-group { margin-top: 6px; padding-left: 18px; }
+  .cv-sub { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 7px 0; border-top: 1px dashed var(--line); }
+  .cv-sub:first-child { border-top: 0; padding-top: 4px; }
+  .cv-st { font-weight: 600; font-size: 14px; }
+  .cv-sw { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .cv-sd { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; margin-top: 1px; }
+  @media (max-width: 720px) { .cv-sub { grid-template-columns: 1fr; } .cv-sw { text-align: left; } }
+  #cv-career .cv-s { color: var(--muted); font-size: 13.5px; }
   .cv-aw { color: var(--awd); font-size: 13px; font-weight: 600; margin-top: 3px; }
   @media (max-width: 720px) { .cv-paper { padding: 28px 20px; } .cv-e { grid-template-columns: 1fr; gap: 2px; } }
   body.cv-mode .year-chip { display: none !important; }
@@ -338,17 +346,17 @@
   <li class="item" data-cat="career" data-year="2019">
     <span class="dot"></span>
     <div class="card">
-      <div class="meta"><span class="year">2019</span><span class="tag">Career</span><span class="status">Internship</span><span class="status">RA</span></div>
-      <h3>Intern, Woori Finance Research Institute</h3>
-      <p>Group Strategy Division · Jul – Sep 2019</p>
+      <div class="meta"><span class="year">2019</span><span class="tag">Career</span><span class="status">Internship</span></div>
+      <h3>Research Assistant, Woori Finance Research Institute</h3>
+      <p>Jul – Sep 2019<br>Group Strategy Division</p>
     </div>
   </li>
   <li class="item" data-cat="career" data-year="2019–20">
     <span class="dot"></span>
     <div class="card">
-      <div class="meta"><span class="year">2019–20</span><span class="tag">Career</span><span class="status">Internship</span><span class="status">RA</span></div>
-      <h3>Intern, Mirae Asset Daewoo Securities</h3>
-      <p>Research Center, Global Asset Allocation Division · Oct 2019 – Feb 2020</p>
+      <div class="meta"><span class="year">2019–20</span><span class="tag">Career</span><span class="status">Internship</span></div>
+      <h3>Research Assistant, Mirae Asset Daewoo Securities</h3>
+      <p>Oct 2019 – Feb 2020<br>Research Center, Global Asset Allocation Division</p>
     </div>
   </li>
   <li class="item" data-cat="research" data-year="2021" data-also="award">
@@ -357,14 +365,18 @@
       <div class="meta"><span class="year">2021</span><span class="tag">Research</span></div>
       <h3>The Effectiveness of Monetary Policy for Financial Stability: A Structural VAR Analysis of Short-Term Interest Rate Shocks<span class="ko" lang="ko">통화정책의 금융안정 유효성 분석: 구조VAR모형과 단기 이자율 충격을 중심으로</span></h3>
       <p class="award-line"><span class="trophy" aria-hidden="true">★</span>Honorable Mention · 35th Maeil Business Newspaper Economics Paper Competition</p>
+      <details class="press">
+        <summary><span>Media coverage</span><b>1 report</b><small>Korean</small></summary>
+        <div class="pbody"><ul class="plist"><li><span class="outlet">Maeil Business Newspaper</span><span class="hl"><a href="https://www.mk.co.kr/news/society/9841019" target="_blank" rel="noopener"><span>Award announcement, 35th Economics Paper Competition</span><span class="ext" aria-hidden="true">↗</span></a></span></li></ul></div>
+      </details>
     </div>
   </li>
   <li class="item" data-cat="career" data-year="2021">
     <span class="dot"></span>
     <div class="card">
-      <div class="meta"><span class="year">2021</span><span class="tag">Career</span><span class="status">Internship</span><span class="status">RA</span></div>
-      <h3>Intern, KPMG</h3>
-      <p>Digital Consulting Division (KT MyData project) · Nov – Dec 2021</p>
+      <div class="meta"><span class="year">2021</span><span class="tag">Career</span><span class="status">Internship</span></div>
+      <h3>Research Assistant, KPMG</h3>
+      <p>Nov – Dec 2021<br>Digital Consulting Division (KT MyData project)</p>
     </div>
   </li>
   <li class="era" aria-label="Joined the Bank of Korea"><span><b>Bank of Korea</b> · since Feb 2022</span></li>
@@ -372,8 +384,8 @@
     <span class="dot"></span>
     <div class="card">
       <div class="meta"><span class="year">2022</span><span class="tag">Career</span></div>
-      <h3>Economist, Economic Statistics Department</h3>
-      <p>Bank of Korea · Feb 2022 – Jan 2024</p>
+      <h3>Junior Economist, Economic Statistics Department</h3>
+      <p>Feb 2022 – Jan 2024<br>Bank of Korea</p>
       <ul>
         <li>Consumer Survey Index (CSI) and inflation expectations</li>
         <li>GDP Compiling (Production approach)</li>
@@ -393,15 +405,15 @@
     <div class="card">
       <div class="meta"><span class="year">2024–26</span><span class="tag">Education</span><span class="school">Seoul National University</span></div>
       <h3>Master of Public Policy</h3>
-      <p>Sep 2024 – Jul 2026. Coursework completed (GPA 4.01/4.3); degree upon thesis submission. Coursework concentrated in quantitative methods, fiscal policy and CGE modeling.</p>
+      <p>Sep 2024 – Jul 2026<br>Coursework completed (GPA 4.01/4.3); degree upon thesis submission.<br>Coursework concentrated in quantitative methods, fiscal policy and CGE modeling.</p>
     </div>
   </li>
   <li class="item" data-cat="career" data-year="2024">
     <span class="dot"></span>
     <div class="card">
       <div class="meta"><span class="year">2024</span><span class="tag">Career</span></div>
-      <h3>Economist, International Affairs Department</h3>
-      <p>Bank of Korea · Feb 2024 – Jan 2026</p>
+      <h3>Junior Economist, International Affairs Department</h3>
+      <p>Feb 2024 – Jan 2026<br>Bank of Korea</p>
       <ul>
         <li>Bilateral currency swap arrangements, the Chiang Mai Initiative Multilateralisation (CMIM) and ASEAN+3 cooperation</li>
         <li>Support for the BIS Markets Committee</li>
@@ -420,8 +432,8 @@
     <span class="dot"></span>
     <div class="card">
       <div class="meta"><span class="year">2026</span><span class="tag">Career</span></div>
-      <h3>Economist, Research Department</h3>
-      <p>Bank of Korea · Feb 2026 – present. Started on the Asia-Pacific Economy Team and was selected for the Macroeconomic Analysis Team.</p>
+      <h3>Junior Economist, Research Department</h3>
+      <p>Feb 2026 – present<br>Bank of Korea<br>Started on the Asia-Pacific Economy Team; selected for the Macroeconomic Analysis Team.</p>
     </div>
   </li>
   <li class="item" data-cat="research" data-year="2026">
@@ -478,7 +490,7 @@
     <span class="dot"></span>
     <div class="card">
       <div class="meta"><span class="year">2027</span><span class="tag">Policy Paper</span><span class="status">In progress</span></div>
-      <h3>The Financial Intermediation Channel and Corporate Investment: Focusing on Bank Liquidity Creation<span class="ko" lang="ko">금융중개 경로와 기업투자: 유동성창출을 중심으로</span></h3>
+      <h3>The Financial Intermediation Channel and Corporate Investment<span class="ko" lang="ko">금융중개 경로와 기업투자</span></h3>
       <p class="coauth">First author · BOK Issue Note</p>
     </div>
   </li>
@@ -511,12 +523,12 @@
   <article class="cv-paper">
     <header class="cv-head">
       <h2>Minjae Park</h2>
-      <p>Economist, Bank of Korea · Seoul</p>
+      <p>Junior Economist, Bank of Korea · Seoul</p>
       <p><a href="mailto:minjae.p@bok.or.kr">minjae.p@bok.or.kr</a> · <a href="https://www.linkedin.com/in/minjae-p-575841185/" target="_blank" rel="noopener">LinkedIn</a></p>
     </header>
     <section class="cv-sec"><h3>Fields</h3><p class="cv-p">Macro-Finance, Financial Friction, Monetary Economics, Banking</p></section>
     <section class="cv-sec" id=cv-education><h3>Education</h3><div class="cv-e"><div class="cv-when">2024–2026</div><div class="cv-what"><div class="cv-t">Master of Public Policy</div><div class=cv-s>Seoul National University</div><div class="cv-n">Coursework completed (GPA 4.01/4.3); degree upon thesis submission</div></div></div><div class="cv-e"><div class="cv-when">2015–2022</div><div class="cv-what"><div class="cv-t">B.A. in Business Administration<br>B.A. in Economics</div><div class=cv-s>Korea University</div></div></div></section>
-    <section class="cv-sec" id=cv-career><h3>Professional Experience</h3><div class="cv-e"><div class="cv-when">2026–present</div><div class="cv-what"><div class="cv-t">Economist, Research Department, Bank of Korea</div><div class=cv-s>Macroeconomic Analysis Team (previously Asia-Pacific Economy Team)</div></div></div><div class="cv-e"><div class="cv-when">2024–2026</div><div class="cv-what"><div class="cv-t">Economist, International Affairs Department, Bank of Korea</div><div class=cv-s>Bilateral currency swaps, CMIM and ASEAN+3 cooperation; support for the BIS Markets Committee</div></div></div><div class="cv-e"><div class="cv-when">2022–2024</div><div class="cv-what"><div class="cv-t">Economist, Economic Statistics Department, Bank of Korea</div><div class=cv-s>Consumer Survey Index and inflation expectations; GDP compiling (production approach)</div></div></div><div class="cv-e"><div class="cv-when">2021</div><div class="cv-what"><div class="cv-t">Intern, KPMG</div><div class=cv-s>Digital Consulting Division</div></div></div><div class="cv-e"><div class="cv-when">2019–2020</div><div class="cv-what"><div class="cv-t">Intern, Mirae Asset Daewoo Securities</div><div class=cv-s>Research Center, Global Asset Allocation Division</div></div></div><div class="cv-e"><div class="cv-when">2019</div><div class="cv-what"><div class="cv-t">Intern, Woori Finance Research Institute</div><div class=cv-s>Group Strategy Division</div></div></div></section>
+    <section class="cv-sec" id=cv-career><h3>Professional Experience</h3><div class="cv-e"><div class="cv-when">2022–present</div><div class="cv-what"><div class="cv-t">Bank of Korea</div><div class="cv-s">Junior Economist</div><div class="cv-group"><div class="cv-sub"><div class="cv-st">Research Department</div><div class="cv-sw">Feb 2026 – present</div><div class="cv-sd">Macroeconomic Analysis Team (previously Asia-Pacific Economy Team)</div></div><div class="cv-sub"><div class="cv-st">International Affairs Department</div><div class="cv-sw">Feb 2024 – Jan 2026</div><div class="cv-sd">Bilateral currency swaps, CMIM and ASEAN+3 cooperation</div></div><div class="cv-sub"><div class="cv-st">Economic Statistics Department</div><div class="cv-sw">Feb 2022 – Jan 2024</div><div class="cv-sd">Consumer Survey Index and inflation expectations; GDP compiling (production approach)</div></div></div></div></div><div class="cv-e"><div class="cv-when">2019–2021</div><div class="cv-what"><div class="cv-t">Internship Experience</div><div class="cv-s">Research Assistant</div><div class="cv-group"><div class="cv-sub"><div class="cv-st">KPMG</div><div class="cv-sw">Nov – Dec 2021</div><div class="cv-sd">Digital Consulting Division</div></div><div class="cv-sub"><div class="cv-st">Mirae Asset Daewoo Securities</div><div class="cv-sw">Oct 2019 – Feb 2020</div><div class="cv-sd">Research Center, Global Asset Allocation Division</div></div><div class="cv-sub"><div class="cv-st">Woori Finance Research Institute</div><div class="cv-sw">Jul – Sep 2019</div><div class="cv-sd">Group Strategy Division</div></div></div></div></div></section>
     <section class="cv-sec" id=cv-research><h3>Research</h3><div class="cv-e"><div class="cv-when">2026</div><div class="cv-what"><div class="cv-t">Geopolitical Alignment, Geoeconomic Linkages, and Connector Countries: Strategic Behavior in an Integrated and Fragmenting World</div><div class=cv-s>Working paper · Presented at the Korea International Economic Association Summer Conference, Aug 2026</div></div></div><div class="cv-e"><div class="cv-when">2024</div><div class="cv-what"><div class="cv-t">The Moderating Effect of Demographic Structure on Monetary Policy Transmission Channels</div><div class="cv-ko" lang="ko">인구구조가 통화정책 파급경로에 미치는 조절효과 분석</div><div class="cv-aw">★ Third Prize, Bank of Korea Internal Research Paper Competition</div></div></div><div class="cv-e"><div class="cv-when">2023</div><div class="cv-what"><div class="cv-t">Optimal Site Selection for Foreign Workforce Attraction Programs: Building Cities Where People Gather</div><div class=cv-s>Presented at the Korean Association of Labor Economics</div><div class="cv-ko" lang="ko">사람 모이는 도시를 만들기 위한 외국인 인력 유치 사업의 최적 입지 선정</div><div class="cv-aw">★ Second Prize (report category), Statistics Korea Statistical Data Competition</div></div></div><div class="cv-e"><div class="cv-when">2021</div><div class="cv-what"><div class="cv-t">The Effectiveness of Monetary Policy for Financial Stability: A Structural VAR Analysis of Short-Term Interest Rate Shocks</div><div class="cv-ko" lang="ko">통화정책의 금융안정 유효성 분석: 구조VAR모형과 단기 이자율 충격을 중심으로</div><div class="cv-aw">★ Honorable Mention, 35th Maeil Business Newspaper Economics Paper Competition</div></div></div></section>
     <section class="cv-sec" id=cv-policy><h3>Policy Papers (BOK Issue Notes)</h3><div class="cv-e"><div class="cv-when">Dec 2026</div><div class="cv-what"><div class="cv-t">Transmission of Rate Hikes through Corporate Balance Sheets: Financial Effects and Real and Financial Responses</div><div class=cv-s>Co-author (2 authors) · Issue Note 2026-40</div><div class="cv-ko" lang="ko">기업 대차대조표를 통한 금리상승의 파급효과: 재무영향과 실물·금융 반응을 중심으로</div><div class="cv-l"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11068063&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · 25 media reports</div></div></div><div class="cv-e"><div class="cv-when">Nov 2026</div><div class="cv-what"><div class="cv-t">The Economic Effects of Won Appreciation: Differential Impacts Across Sectors and the Potential to Narrow Economic Disparities</div><div class=cv-s>Co-author (7 authors) · Issue Note 2026-30</div><div class="cv-ko" lang="ko">원화절상의 경제적 영향: 부문별 파급 차별화와 양극화 완화 가능성</div><div class="cv-l"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11066803&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · <a href="https://www.bok.or.kr/eng/bbs/B0000354/view.do?nttId=11066941&amp;searchCnd=1&amp;searchKwd=&amp;depth2=400427&amp;depth3=400409&amp;depth=400409&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsDataEng&amp;menuNo=400409&amp;oldMenuNo=400409" target="_blank" rel="noopener">Read (English)</a> · 46 media reports</div></div></div><div class="cv-e"><div class="cv-when">Sep 2026</div><div class="cv-what"><div class="cv-t">How Are Global Economic Linkages Being Reshaped amid Geopolitical Fragmentation?</div><div class=cv-s>Minjae Park, Sunyoung Jung, Eun Chong Jeon · Used at the EMEAP Governors' Meeting</div><div class="cv-ko" lang="ko">지정학적 분절 속 글로벌 경제연계는 어떻게 재편되고 있는가?</div><div class="cv-l"><a href="https://www.bok.or.kr/portal/bbs/P0002353/view.do?nttId=11064677&amp;searchCnd=1&amp;searchKwd=&amp;depth2=201156&amp;depth3=200433&amp;depth=200433&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsData&amp;menuNo=200433&amp;oldMenuNo=200433" target="_blank" rel="noopener">Read (Korean)</a> · <a href="https://www.bok.or.kr/eng/bbs/B0000354/view.do?nttId=11064982&amp;searchCnd=1&amp;searchKwd=&amp;depth2=400427&amp;depth3=400409&amp;depth=400409&amp;pageUnit=10&amp;pageIndex=1&amp;programType=newsDataEng&amp;menuNo=400409&amp;oldMenuNo=400409" target="_blank" rel="noopener">Read (English)</a> · 40 media reports</div></div></div></section>
     <section class="cv-sec" id=cv-award><h3>Honors &amp; Awards</h3><div class="cv-e"><div class="cv-when">2024</div><div class="cv-what"><div class="cv-t">Third Prize, Bank of Korea Internal Research Paper Competition</div></div></div><div class="cv-e"><div class="cv-when">2023</div><div class="cv-what"><div class="cv-t">Second Prize (report category), Statistics Korea Statistical Data Competition</div></div></div><div class="cv-e"><div class="cv-when">2021</div><div class="cv-what"><div class="cv-t">Honorable Mention, 35th Maeil Business Newspaper Economics Paper Competition</div></div></div></section>
